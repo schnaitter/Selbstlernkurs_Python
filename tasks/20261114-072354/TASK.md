@@ -1,6 +1,6 @@
 # Dependabot: Security- und Versions-Updates konfigurieren
 
-- STATUS: OPEN
+- STATUS: DONE
 - PRIORITY: 30
 - TAGS: build,dependabot
 
@@ -105,12 +105,35 @@ Der uv-Sammel-PR und Security-PRs stehen noch aus; es sind inzwischen
 nbconvert, mistune, certifi, setuptools). Security-Updates sind aktiv und
 sollten dafür PRs öffnen (Limit: 10 offene).
 
+## Abschluss der Probelauf-PRs (2026-12-16)
+
+Der uv-Sammel-PR ist eingetroffen (#115: `jupyter-book` 2.1.7 → 2.2.0,
+`jupyterlab` 4.6.6 → 4.6.7, `pandas` 3.1.1 → 3.1.2) und besteht den
+Build-Check wie alle anderen. Security-PRs waren nicht nötig: es sind
+keine offenen Alerts mehr (Stand 16.12.: 0; die ~30 vom 25.11. sind
+weggefallen).
+
+Bearbeitung der sechs PRs (#109–#113, #115):
+
+- #109 (`setup-python` 6 → 7) zuerst einzeln gemergt (Squash, `255f691`),
+  noch vor Festlegung der Merge-Konvention.
+- Die übrigen fünf per GitButler auf einen Branch `dependabot-batch`
+  gepickt und als **ein** Commit gebündelt (PR #116). Der Sammel-PR
+  besteht den Build-Check (43 s, `--execute --all`); gemergt per
+  **Rebase-Merge** als `21fe8d6` auf `main`.
+- Merge-Konvention: künftig **rebase merge** (das Repo erlaubt Squash
+  und Rebase, keine Merge-Commits; Rebase ist Präferenz).
+- #110–#113 und #115 wurden als "superseded by #116" geschlossen.
+- Pages-Deploy auf `main` (erster Lauf mit den neuen Action-Versionen,
+  u. a. `setup-uv` 10.4.0 und `upload-pages-artifact` v5): erfolgreich.
+
 ## Checkliste
 
 - [x] Entscheidung zu Security-Updates (Toggle) getroffen
 - [x] Entscheidung zu `dependabot.yml` und Gruppierung getroffen
 - [x] Config angelegt und ein Probelauf abgewartet (Actions-PRs #109–#113
       eingetroffen; uv-/Security-PRs stehen aus)
-- [ ] Geprüft, ob Dependabot-PRs den Build-Check erfolgreich durchlaufen
-      (Actions: ✓ alle fünf; uv und Security: steht aus)
+- [x] Geprüft, ob Dependabot-PRs den Build-Check erfolgreich durchlaufen
+      (alle sechs bestanden; gebündelt als #116, rebase-gemergt als
+      `21fe8d6`; Security-PRs entbehrlich, 0 offene Alerts)
 - [x] Umgang mit Major-Updates dokumentiert (ignore-Regel oder Review-Pflicht)
